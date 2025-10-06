@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Exact Screenshot Purple & Yellow Palette */
+  --background: 252 100% 25%; /* #2D1B80 - Deep Blue-Purple */
+  --foreground: 45 100% 60%; /* #FFCC00 - Bright Yellow */
+  --muted: 252 100% 35%; /* #4733B3 - Rich Blue-Purple */
+  --muted-foreground: 45 100% 85%; /* #FFEB80 - Light Yellow */
+  --popover: 252 100% 20%; /* #1F1466 - Dark Blue-Purple */
+  --popover-foreground: 45 100% 60%; /* #FFCC00 - Bright Yellow */
+  --card: 252 100% 30%; /* #3D2699 - Card Blue-Purple */
+  --card-foreground: 45 100% 60%; /* #FFCC00 - Bright Yellow */
+  --border: 45 100% 50%; /* #FFB300 - Dark Yellow */
+  --input: 252 100% 40%; /* #5C40CC - Input Blue-Purple */
+  --primary: 252 100% 45%; /* #6B52E6 - Vibrant Blue-Purple */
+  --primary-foreground: 45 100% 95%; /* #FFFACC - Cream Yellow */
+  --secondary: 252 80% 50%; /* #7A66FF - Medium Blue-Purple */
+  --secondary-foreground: 45 100% 75%; /* #FFDB4D - Light Yellow */
+  --accent: 45 100% 60%; /* #FFCC00 - Golden Yellow */
+  --accent-foreground: 252 100% 25%; /* #2D1B80 - Deep Blue-Purple */
+  --destructive: 0 84% 60%; /* #F87171 - Red */
+  --destructive-foreground: 45 100% 60%; /* #FFCC00 - Bright Yellow */
+  --ring: 45 100% 60%; /* #FFCC00 - Golden Yellow */
+  --radius: 0.5rem;
+  
+  /* Custom colors */
+  --dark: 252 100% 25%; /* #2D1B80 - Deep Blue-Purple */
+  --dark-light: 252 100% 45%; /* #6B52E6 - Vibrant Purple for text */
+  --light: 45 100% 60%; /* #FFCC00 - Bright Yellow */
+  --light-gray: 45 30% 80%; /* #E6D6B8 - Light Yellow Gray */
+}
+
+.dark {
+  /* Dark mode - Royal Purple & Gold */
+  --background: 258 100% 8%; /* #0D0526 - Midnight Purple */
+  --foreground: 48 100% 80%; /* #FFEB80 - Bright Gold */
+  --muted: 258 100% 12%; /* #15093D - Dark Purple */
+  --muted-foreground: 48 70% 75%; /* #E6D157 - Muted Gold */
+  --popover: 258 100% 5%; /* #0A041A - Deep Purple */
+  --popover-foreground: 48 100% 80%; /* #FFEB80 - Bright Gold */
+  --card: 258 100% 10%; /* #11072E - Card Purple */
+  --card-foreground: 48 100% 80%; /* #FFEB80 - Bright Gold */
+  --border: 48 95% 55%; /* #E6B800 - Gold Border */
+  --input: 258 100% 15%; /* #1A0D4D - Input Purple */
+  --primary: 264 100% 45%; /* #7300E6 - Rich Purple */
+  --primary-foreground: 48 100% 90%; /* #FFF5B3 - Light Gold */
+  --secondary: 258 90% 20%; /* #331966 - Secondary Purple */
+  --secondary-foreground: 48 100% 85%; /* #FFEB99 - Light Gold */
+  --accent: 48 100% 55%; /* #FFB800 - Vibrant Gold */
+  --accent-foreground: 258 100% 10%; /* #11072E - Deep Purple */
+  --destructive: 0 84% 60%; /* #F87171 - Red */
+  --destructive-foreground: 48 100% 80%; /* #FFEB80 - Bright Gold */
+  --ring: 48 100% 55%; /* #FFB800 - Vibrant Gold */
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    @apply bg-gradient-to-r from-primary to-accent;
+  }
+  
+  .platform-btn {
+    @apply transition-all duration-300;
+  }
+  
+  .platform-btn:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+  
+  .font-heading {
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-dark {
+    color: hsl(var(--dark));
+  }
+  
+  .text-dark-light {
+    color: hsl(var(--dark-light));
+  }
+  
+  .text-light {
+    color: hsl(var(--light));
+  }
+}
