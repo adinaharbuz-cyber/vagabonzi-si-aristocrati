@@ -62,6 +62,7 @@ export default function Hero() {
                 <video 
                   ref={videoRef}
                   autoPlay
+                  muted
                   loop
                   playsInline
                   preload="metadata"
