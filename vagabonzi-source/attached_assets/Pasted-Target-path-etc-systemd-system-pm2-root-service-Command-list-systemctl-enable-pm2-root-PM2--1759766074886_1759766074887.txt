@@ -1,0 +1,36 @@
+Target path
+/etc/systemd/system/pm2-root.service
+Command list
+[ 'systemctl enable pm2-root' ]
+[PM2] Writing init configuration in /etc/systemd/system/pm2-root.service
+[PM2] Making script booting at startup...
+[PM2] [-] Executing: systemctl enable pm2-root...
+Created symlink /etc/systemd/system/multi-user.target.wants/pm2-root.service → /etc/systemd/system/pm2-root.service.
+[PM2] [v] Command successfully executed.
++---------------------------------------+
+[PM2] Freeze a process list on reboot via:
+$ pm2 save
+
+[PM2] Remove init script via:
+$ pm2 unstartup systemd
+root@srv1044795:/var/www/vagabonzi-si-aristocrati/vagabonzi-source# pm2 status
+pm2 logs vagabonzi-podcast --lines 50
+┌────┬────────────────────┬──────────┬──────┬───────────┬──────────┬──────────┐
+│ id │ name               │ mode     │ ↺    │ status    │ cpu      │ memory   │
+├────┼────────────────────┼──────────┼──────┼───────────┼──────────┼──────────┤
+│ 0  │ vagabonzi-podcast  │ fork     │ 0    │ online    │ 0%       │ 80.1mb   │
+└────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘
+[TAILING] Tailing last 50 lines for [vagabonzi-podcast] process (change the value with --lines option)
+/root/.pm2/logs/vagabonzi-podcast-out.log last 50 lines:
+/root/.pm2/logs/vagabonzi-podcast-error.log last 50 lines:
+0|vagabonz | TypeError [ERR_INVALID_ARG_TYPE]: The "paths[0]" argument must be of type string. Received undefined
+0|vagabonz |     at new NodeError (node:internal/errors:405:5)
+0|vagabonz |     at validateString (node:internal/validators:162:11)
+0|vagabonz |     at Object.resolve (node:path:1097:7)
+0|vagabonz |     at file:///var/www/vagabonzi-si-aristocrati/vagabonzi-source/dist/index.js:230:17
+0|vagabonz |     at ModuleJob.run (node:internal/modules/esm/module_job:195:25)
+0|vagabonz |     at async ModuleLoader.import (node:internal/modules/esm/loader:336:24)
+0|vagabonz |     at async importModuleDynamicallyWrapper (node:internal/vm/module:429:15) {
+0|vagabonz |   code: 'ERR_INVALID_ARG_TYPE'
+0|vagabonz | }
+

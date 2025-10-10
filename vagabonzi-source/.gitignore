@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+
+# Exclude large/unused video files (keep only dog-speaking-video.mp4)
+attached_assets/new-coin-video.mp4
+attached_assets/Moneda*.mov
+attached_assets/*.docx
+attached_assets/Bulină*.mp4
+attached_assets/coin-video.mp4
+attached_assets/final-coin-video.mp4
+attached_assets/Sequence*.mp4
