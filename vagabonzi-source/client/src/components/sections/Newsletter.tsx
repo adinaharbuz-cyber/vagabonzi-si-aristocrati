@@ -115,7 +115,9 @@ export default function NewsletterSection() {
                         <Checkbox
                           id="consent"
                           checked={field.value}
-                          onCheckedChange={(checked) => field.onChange(checked === true)}
+                          onCheckedChange={(checked) => {
+  field.onChange(!!checked);
+}}
                         />
                       )}
                     />
