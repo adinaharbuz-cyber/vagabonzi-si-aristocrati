@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,7 @@ export default function NewsletterSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<Newsletter>({
+  const { register, control, handleSubmit, reset, formState: { errors } } = useForm<Newsletter>({
     resolver: zodResolver(newsletterSchema),
     defaultValues: {
       email: "",
@@ -108,7 +108,17 @@ export default function NewsletterSection() {
                 </div>
                 <div className="flex items-start">
                   <div className="flex items-start space-x-2">
-                    <Checkbox id="consent" {...register("consent")} />
+                    <Controller
+                      name="consent"
+                      control={control}
+                      render={({ field }) => (
+                        <Checkbox
+                          id="consent"
+                          checked={field.value}
+                          onCheckedChange={(checked) => field.onChange(checked === true)}
+                        />
+                      )}
+                    />
                     <Label 
                       htmlFor="consent" 
                       className="text-sm text-dark-light font-normal"
