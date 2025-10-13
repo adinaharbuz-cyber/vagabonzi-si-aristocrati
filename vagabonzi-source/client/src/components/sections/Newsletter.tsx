@@ -112,15 +112,11 @@ export default function NewsletterSection() {
                       name="consent"
                       control={control}
                       render={({ field }) => (
-                        <Checkbox
-                          id="consent"
-                          checked={field.value}
-                          onCheckedChange={(checked) => {
-  field.onChange(!!checked);
-}}
-                        />
-                      )}
-                    />
+<Checkbox
+  id="consent"
+  checked={!!field.value}                      // <-- force boolean when reading
+  onCheckedChange={(checked) => field.onChange(!!checked)}  // <-- force boolean when writing
+/>
                     <Label 
                       htmlFor="consent" 
                       className="text-sm text-dark-light font-normal"

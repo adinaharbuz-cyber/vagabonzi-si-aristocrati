@@ -62,7 +62,7 @@ export default function Hero() {
                 ref={videoRef}
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 onClick={handleVideoClick}
                 className="w-full h-full object-cover rounded-full cursor-pointer"
                 title="Vagabonzi și Aristocrați Logo"
